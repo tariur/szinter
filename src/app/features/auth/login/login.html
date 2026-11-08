@@ -1,0 +1,34 @@
+<div class="flex min-h-screen items-center justify-center p-4">
+  <section hlmCard>
+    <div hlmCardHeader>
+      <h3 hlmCardTitle>Sign in</h3>
+      <p hlmCardDescription>Enter your credentials to access your account</p>
+    </div>
+
+    <div hlmCardContent>
+      <form (submit)="onSubmit($event)" class="space-y-2">
+        <div class="space-y-2">
+          <label hlmLabel for="email">Email</label>
+          <input hlmInput id="email" type="email" [formField]="loginForm.email" />
+          @if (loginForm.email().touched() && loginForm.email().invalid()) {
+            <p class="text-destructive">{{ loginForm.email().errors()[0]?.message }}</p>
+          }
+        </div>
+
+        <div class="space-y-2">
+          <label hlmLabel for="password">Password</label>
+          <input hlmInput id="password" type="password" [formField]="loginForm.password" />
+          @if (loginForm.password().touched() && loginForm.password().invalid()) {
+            <p class="text-destructive">{{ loginForm.password().errors()[0]?.message }}</p>
+          }
+        </div>
+
+        @if (authError(); as error) {
+          <p class="text-destructive">{{ error }}</p>
+        }
+
+        <button hlmBtn type="submit" [disabled]="isSubmitting()">Sign in</button>
+      </form>
+    </div>
+  </section>
+</div>

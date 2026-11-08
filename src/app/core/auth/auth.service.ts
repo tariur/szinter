@@ -1,6 +1,6 @@
 import { inject, Service, signal } from '@angular/core';
 import { Supabase } from '../supabase/supabase';
-import { AuthError, AuthResponse, Session, User } from '@supabase/supabase-js';
+import { AuthResponse, Session, User } from '@supabase/supabase-js';
 
 @Service()
 export class AuthService {
@@ -21,15 +21,7 @@ export class AuthService {
     });
   }
 
-  async signUp(email: string, password: string): Promise<AuthResponse> {
-    return this.supabase.auth.signUp({ email, password });
-  }
-
   async signIn(email: string, password: string): Promise<AuthResponse> {
     return this.supabase.auth.signInWithPassword({ email, password });
-  }
-
-  async signOut(): Promise<{ error: AuthError | null }> {
-    return this.supabase.auth.signOut();
   }
 }

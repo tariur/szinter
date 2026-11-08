@@ -1,9 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { Login } from './features/auth/login/login';
 
 @Component({
-  imports: [RouterOutlet, HlmButtonImports],
+  imports: [Login],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
