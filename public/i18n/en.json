@@ -1,0 +1,16 @@
+{
+  "LOGIN": {
+    "TITLE": "Sign in",
+    "DESCRIPTION": "Enter your credentials to access your account",
+    "EMAIL_LABEL": "Email",
+    "PASSWORD_LABEL": "Password",
+    "SUBMIT": "Sign in",
+    "SUBMITTING": "Signing in...",
+    "ERRORS": {
+      "EMAIL_REQUIRED": "Email is required",
+      "EMAIL_INVALID": "Enter a valid email address",
+      "PASSWORD_REQUIRED": "Password is required",
+      "PASSWORD_MIN_LENGTH": "Password must be at least 8 characters"
+    }
+  }
+}

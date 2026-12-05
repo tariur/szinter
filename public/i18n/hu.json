@@ -1,0 +1,16 @@
+{
+  "LOGIN": {
+    "TITLE": "Bejelentkezés",
+    "DESCRIPTION": "Add meg a fiókod adatait a belépéshez",
+    "EMAIL_LABEL": "E-mail cím",
+    "PASSWORD_LABEL": "Jelszó",
+    "SUBMIT": "Bejelentkezés",
+    "SUBMITTING": "Bejelentkezés...",
+    "ERRORS": {
+      "EMAIL_REQUIRED": "Az e-mail cím megadása kötelező",
+      "EMAIL_INVALID": "Adj meg érvényes e-mail címet",
+      "PASSWORD_REQUIRED": "A jelszó megadása kötelező",
+      "PASSWORD_MIN_LENGTH": "A jelszónak legalább 8 karakter hosszúnak kell lennie"
+    }
+  }
+}

@@ -5,6 +5,7 @@ import { HlmCardImports } from '@spartan-ng/helm/card';
 import { HlmInputImports } from '@spartan-ng/helm/input';
 import { HlmLabelImports } from '@spartan-ng/helm/label';
 import { AuthService } from '../../../core/auth/auth.service';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 interface LoginData {
   email: string;
@@ -12,21 +13,29 @@ interface LoginData {
 }
 
 @Component({
-  imports: [FormField, HlmLabelImports, HlmInputImports, HlmButtonImports, HlmCardImports],
+  imports: [
+    FormField,
+    TranslatePipe,
+    HlmLabelImports,
+    HlmInputImports,
+    HlmButtonImports,
+    HlmCardImports,
+  ],
   selector: 'app-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',
 })
 export class Login {
   private readonly authService = inject(AuthService);
+  private readonly translateService = inject(TranslateService);
 
   private readonly loginModel = signal<LoginData>({ email: '', password: '' });
 
   protected readonly loginForm = form(this.loginModel, (schemaPath) => {
-    required(schemaPath.email, { message: 'Email is required' });
-    email(schemaPath.email, { message: 'Enter a valid email address' });
+    required(schemaPath.email, { message: 'LOGIN.ERRORS.EMAIL_REQUIRED' });
+    email(schemaPath.email, { message: 'LOGIN.ERRORS.EMAIL_INVALID' });
 
-    required(schemaPath.password, { message: 'Password is required' });
+    required(schemaPath.password, { message: 'LOGIN.ERRORS.PASSWORD_REQUIRED' });
   });
 
   protected readonly isSubmitting = signal<boolean>(false);
